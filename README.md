@@ -2496,6 +2496,136 @@
 
 **来源**：[@zhngyunfng35866](https://x.com/zhngyunfng35866/status/2131515158891831477) · 2026-12-12
 
+### @OwnYourCompute：CodecOPSD 参考 token 剪枝——H3 Ref2VA 本地生成 58 分钟压到 20 分 26 秒
+
+**核心提炼**
+- 解决什么问题：MiniMax H3 Ref2VA 把每张静帧和每段参考视频都塞进 token 序列，参考喂得越多、本地生成越慢；这条给出剪枝加速的实测账。
+- 核心用法（两组实测，RTX 5090、作者自报）：1) 两张静帧 + 两段动作片段生成一条舞蹈视频，原需 58 分钟，同任务同 seed 同设置加 CodecOPSD 后 20 分 26 秒，约 2.86 倍；2) 轻量任务（一图一参考视频）8 分 20 秒降到 4 分 33 秒，约 1.83 倍——两组是不同任务，倍数别混。原理不是换小模型：先用视频 codec 处理参考、丢弃冗余 condition tokens（平均约 70%），再用 2.6 GB、经 on-policy self-distillation 训练的 LoRA 让保留 token 仍正确落位。
+- 什么时候用 / 常见坑：官方典型 Ref2VA 任务约 1.87 倍去噪加速，参考更多/分辨率更高/帧数更多/丢弃更激进时最高 8.4 倍（作者转述）；已有 ComfyUI 工作流，标注可在 12–32 GB 显卡运行；帖内未给仓库链接，落地前先找到工作流出处再测画质损失。
+
+**适用场景**：本地 ComfyUI 跑 H3 参考生视频、人物/动作类长耗时生成的加速评估与耗时预算。
+
+**怎么用它搞钱**：本地批量接单时把单条耗时压到三分之一，等于同卡多接两倍量；报价前先按剪枝后耗时重算产能。
+
+**来源**：[@OwnYourCompute](https://x.com/OwnYourCompute/status/2131411183873741145) · 2026-12-11
+
+### @agentbuff_dev：Google AI Ultra 订阅榨干一条龙——小说→漫剧→Colab H3→ChatCut 终剪（MVP 自述跑通）
+
+**核心提炼**
+- 解决什么问题：已经付了 Google AI Ultra 订阅（5x $99.99/月、20x $199.99/月），权益散在 Neon、Colab Pro+ 计算单元（5x 每月 1000、20x 最高 2000）、Drive、API 赠金、Flow 音乐积分里；这篇把它们拼成一条小说漫剧生产链，作者自述跑通一集 65 秒 9:16、2.5D 暗黑国漫厚涂风，整轮部署加批量渲染只花不到 4 个计算单元（1000 剩 996.03，均为作者自述、未独立验证）。
+- 核心用法（六阶段）：1) 写小说：3 条串联提示词（视觉锚点设定卡 / 卷纲章纲、每 1–2 章 = 1 集 / 滚动上下文正文）加去 AI 味门禁，自述 6 章 12094 纯汉字；2) 小说转剧本：13 套类型模板路由，锁 60–90 秒与 9:16 安全区，先出 180° 轴线锁、可读文字标 `[text_plate]` 留白后期叠加，固定字段输出分集剧本；3) 资产与运镜：四锁登记表加 CH-/GH-/GR-/EX-/IN-/PR-/FX- 编号、24mm 空间母图，自述 Nano Banana Pro 3 用 40 分钟出齐 29/29 项资产、17 分钟出齐 8 镜首帧；运镜用 Z1–Z9×Y1–Y7×X1–X4×F 四维编码加 4 条冲突门禁，单镜三段速度曲线（0–3s/3–7s/7–10s）、全片 music-free；4) Colab 部署：黄金选卡 L4，路线 A 用 dseditor/minimax-h3-colab（88★，暂无 LICENSE，2026-11-05 更新；Cell1 约 47 秒装环境、Cell2 约 3 分钟拉 60GB 模型），路线 B 用 LJMStark/Colab-Tools（60★，MIT，2026-12-07 更新；H3 Flash 6 步、自动抢卡、CU 监控、空闲自动关机），星数与 LICENSE 为 2026-12-12 GitHub API 实测；5) 两大避坑：9B 改写器否定词反噬（「绝对零五彩发光盾牌」被误译成绝对零度淡蓝发光护甲），铁律是只用 100% 正向物理描述、不用自然语言否定词；Ref2V 加开 9B 改写会让 2.5D 漂移成真人，改用 I2V 头尾格首帧图生视频加关 9B 改写加句首强锁英文媒介词，自述 8/8 镜锁死画风，L4 跑 480P/8 步单镜 2–3 分钟；6) 终剪：ChatCut 桌面版 MCP 建 1080×1920 30fps 工程，五轨编排（V1 主视频 + V2 片头字幕 + V3 血字规则 + A1 原生对白音效 anchor + A2 配乐 follower 自动闪避 -8dB），9 帧抽检后导出 65.7 秒成片。
+- 什么时候用 / 常见坑：帖文自标「mvp版本」，数据全是作者自述；选档建议 Pro $19.99/月（200 单元）、Ultra 5x 性价比最高、20x 为工作室/矩阵档；Ref2V 只认 @图片N/@圖片N/@imageN，跑完断开运行时省单元。
+
+**适用场景**：已有 Ultra 订阅、想把小说改漫剧全链路成本压到订阅内的独立创作者或小工作室。
+
+**怎么用它搞钱**：用订阅内算力批量出漫剧集数，边际成本接近零，接漫剧代制或自营矩阵号时先跑通一集样片再放大。
+
+**来源**：[@agentbuff_dev](https://x.com/agentbuff_dev/status/2131539860641243413) · 项目：[dseditor/minimax-h3-colab](https://github.com/dseditor/minimax-h3-colab)、[LJMStark/Colab-Tools](https://github.com/LJMStark/Colab-Tools) · 2026-12-12
+
+### @AIchanyi：yovoice 本地音频工作室——配音/克隆/歌曲/分轨一个桌面应用全包
+
+**核心提炼**
+- 解决什么问题：配音环节散在多个云端 TTS 里按字计费、素材还要上传；yovoice（leemysw/yovoice，2537★，Apache-2.0，2026-12-12 更新，星数与 LICENSE 为当日 GitHub API 实测）把整个会话放本地磁盘：TTS、零样本声音克隆、带歌词的歌曲、多轨乐谱一个桌面应用完成，本地 GPU/CPU 运行、零云端调用。
+- 核心用法（模型架 + 工作流）：底层 audio.cpp v0.9.7，Windows 自带 CUDA 12.4 与 13.3 运行时、Apple Silicon 用 Metal，称无 Conda/PyTorch 冲突。模型架：IndexTTS 2.0/2.5、Qwen3-TTS Base（情绪与克隆）；VoxCPM2、OmniVoice、Qwen3-TTS VoiceDesign（文字描述造声）；XTTS v2（17 语言）；Kokoro-82M（快速旁白）；ACE-Step 1.5 Turbo、YuE2 3B（歌曲）；Stable Audio 3（配乐音效）；HTDemucs、BS-RoFormer（分六轨）；MuScriptor、Lyric Aligner、SheetSage2（反推 MIDI/时序/乐谱）。工作流：克隆参考声→调情绪→逐行指派角色→视频转带时序字幕→分段写词→生成→分轨→GM 音色渲染乐谱→导出 MIDI 与分轨。另有给 Cursor/Claude Code 的 MCP server 与可被 agent 端到端驱动的独立 CLI。
+- 什么时候用 / 常见坑：Linux 开箱仅 CPU 且不能自更新；OmniVoice、YuE2、Breeze TTS 2、Voxtral 4B TTS、MuScriptor 等权重仅限非商用，Stable Audio 3 仅年营收低于 100 万美元免费——接商单前逐个模型查权重授权，别只看仓库 Apache-2.0。
+
+**适用场景**：短剧/矩阵号配音与配乐环节本地化、配音素材敏感不想上云、想让 agent 直接驱动配音管线的人。
+
+**怎么用它搞钱**：本地零边际成本批量配音加配乐，接短剧配音外包或给矩阵号供片时省掉云端 TTS 月费。
+
+**来源**：[@AIchanyi](https://x.com/AIchanyi/status/2131598416543354963) · 项目：[leemysw/yovoice](https://github.com/leemysw/yovoice) · 2026-12-12
+
+### @lin86996587：静帧先行 + 时间戳动作表——只描述「怎么动」，不整段文生视频
+
+**核心提炼**
+- 解决什么问题：整段文生视频抽卡贵、动作顺序不可控；这条把生成拆成两步：先生成静帧并保留画面（静帧便宜、好改，挑能用的再动起来），只描述它如何运动。
+- 核心用法：提示词按时间戳逐段写动作（如 0.00s 坐姿状态、0.25s 伸手、0.50s 上拉抚平、0.70s 手回身侧），用时间轴锁动作顺序，并带固定镜头、面部与服装一致、写实、无文字/水印/剪切等约束。帖内自述规格 15 秒、2560×1440、24fps、约 10 分钟渲染、整段 $0.039，模型为 minimax-h3-comfyui-max（称支持文生视频、图生视频、音频参考）；标题里的 nickel（五美分）是修辞，正文数字以 $0.039 为准。
+- 什么时候用 / 常见坑：帖内自述规格与附件媒体元数据（7.296 秒、714×1280）不一致，可能是压缩版，引用成本与规格时注明是作者自述；复现入口是作者个人参数链接，未收录。
+
+**适用场景**：单镜头动作可控性要求高、想压抽卡次数的短剧/广告镜头生产。
+
+**怎么用它搞钱**：静帧筛选加时间戳动作表把废片率压下来，接单镜头代做时按「静帧确认后再动」报价，返工只重动不重画。
+
+**来源**：[@lin86996587](https://x.com/lin86996587/status/2131615777241317794) · 2026-12-12
+
+### @onchainnotes_：weiyu-vibevideo-skills——口播/直播/访谈一键转竖屏切片（人后大字 + 圆窗关系图）
+
+**核心提炼**
+- 解决什么问题：长口播、直播、访谈切竖屏短片要人工找钩子、做标题封面、加双语字幕；这个 Skill 让 Claude Code 或 Codex agent 把整条转成带钩子、标题、封面、双语字幕的竖屏切片（sakuraoxo-clio/weiyu-vibevideo-skills，505★，2026-12-05 更新，星数为当日 GitHub API 实测）。
+- 核心用法：两种竖屏样式——大关键词压在说话人身后，或角落圆形小窗加人物关系图；`gate.py` 阶段门禁逐步检查、防 AI 跳步；Remotion 剪辑按语音呼吸点切分、Studio 预览、不用 CapCut。
+- 什么时候用 / 常见坑：许可 CC BY-NC-SA 4.0，个人免费、禁止商用——自用涨粉可以，拿去接客户切片单不行，先谈授权或换方案。
+
+**适用场景**：知识口播、访谈、直播回放批量切 Shorts/抖音竖屏并做双语字幕的个人创作者。
+
+**怎么用它搞钱**：自有口播号批量切片涨粉再变现；商用接单前先解决非商用许可，别直接套用交付。
+
+**来源**：[@onchainnotes_](https://x.com/onchainnotes_/status/2131622548702101616) · 项目：[sakuraoxo-clio/weiyu-vibevideo-skills](https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills) · 2026-12-12
+
+### @zhngyunfng35866：半夜 X 改弹窗代码险些停摆——自动化管线四条护栏排雷实录
+
+**核心提炼**
+- 解决什么问题：靠浏览器自动化跑发布/矩阵管线，平台页面无预警改版就能让整条链停摆；作者记录 24 小时三处故障连环：X 发帖弹窗夜间改版、单句配音超时拖死整组渲染、批量选帧抢抓未渲染空卡（数据为作者工程日志自述）。
+- 核心用法（四条护栏）：1) 弹窗域硬锁定：X 弹窗切成原生 `<textarea>`、关闭键变为 `button[aria-label="Close"]`、退出弹 Save post? 二次确认，最初误判登录态过期；修复是新旧界面双探测加用 `[role="dialog"]` 锁定作用域，选择器只在弹窗域内找；2) 配音分级容错：`edge-tts` 4 轮直连/代理交替重试，加备用 Neural 音色，再加本机离线 `say` 兜底，单句超时不拖死整组；3) 异步出图节流：Google Flow 提交间隔 5.5s、等待上限 300s、起始帧池硬过滤占位卡，称 5 幕一次命中、单幕 9–13 分钟；4) 成片双关验收：母片体积、语种匹配、逐幕目检。
+- 什么时候用 / 常见坑：真实代价三项——离线语音听感偏平需人工重配单句、5.5s/300s 节流拉长耗时、人眼目检省不掉；原文没有告警机制，靠的是重试加兜底加目检，别把「失败检测告警」记到这条头上。
+
+**适用场景**：靠浏览器自动化跑矩阵发布、批量出图配音的独立工作室运维预案。
+
+**怎么用它搞钱**：管线不停摆就是产能，护栏齐全的自动化代运营服务比「全自动挂机」话术更能留住客户。
+
+**来源**：[@zhngyunfng35866](https://x.com/zhngyunfng35866/status/2131624417944101204) · 2026-12-12
+
+### @TianciZhutc 引 @ModengSir：AI 短剧 180 亿播放背后的亏损账 + 18 条全链路创作与合规方法
+
+**核心提炼**
+- 解决什么问题：只算制作成本就立项量产，是 AI 短剧最常见的亏法；这篇年终复盘把账算全（作者综合 DataEye、36氪、红果榜单，未独立核验）：2026 微短剧大盘冲向 1210 亿元、AI 漫剧加仿真人预计 400 亿元，红果《云渺》全系列 180 亿观看；但半年内回本率约 1.3%、约 95% 制作方亏损。
+- 核心用法（账本 + 18 条五模块）：成本账：真人实拍 50 万到上百万元，AI 降本 80%–90%，普通 AI 漫剧每分钟 800–1200 元（一部 3 万–5 万）、AI 仿真人剧 6 万–10 万元；同质内容泛滥推高流量竞价，投流买量吃掉总收入 60%–80%。形式格局：AI 仿真人剧占近七成播放，沙雕漫/游戏编辑器漫份额跌至 1% 以下。18 条方法：①立项选型（跟主流避沙雕漫、高口碑替代同质化、先做 1 集 45–60 秒 MVP 样片测自然流）；②剧本与前 3 秒（「预期→但是→所以」、每 15 秒推进消「然后」流水账、主角须有代价感、片尾停在反转前 0.5 秒）；③画面锁脸工具链（先低清试跑 5–7 秒、三视图加人脸元素加动作参考、真人特写加 AI 宏大场面混合产线、配音是半条命）；④合规（AI 标识与肖像声音授权、未成年人边界、学结构不搬运；2026 年底新规含涉未成年人提级审核、压减同质化低质、个人上传全量人审）；⑤投流与商业化（小团队不硬扛 60%–80% 投流、一剧多发出海、B 端交付平衡 IP 风险、沉淀可复用资产库/Skill）。
+- 什么时候用 / 常见坑：数字口径别混——180 亿特指《云渺》全系列，3–5 万是普通 AI 漫剧一部、仿真人剧是 6–10 万；淘汰的是低质铺量玩法而非 AI 短剧形态（9.5 分样本《一品布衣》60 亿、《好雨知时节》13 天破 20 亿）。
+
+**适用场景**：短剧量产立项前的成本/投流占比测算、选型与合规自检。
+
+**怎么用它搞钱**：先做 1 集样片测自然流再决定投不投流，用 B 端交付稳现金流，别把预算全砸进买量竞价。
+
+**来源**：[@TianciZhutc](https://x.com/TianciZhutc/status/2131630824886088096) 引 [@ModengSir](https://x.com/ModengSir/status/2131247397942468783) · 2026-12-12
+
+### @EricBlock2100：1 张图拆 4 层情绪字典——原画锁定、模型只补部件、代码管节奏（作者未实测）
+
+**核心提炼**
+- 解决什么问题：视频模型靠抽卡（抽 10 次）保角色脸不崩，系列越长成本越高；这套解法源自日本开发者 Hii Studio（@hii_studio_jp）2026-12-12 两条帖，Eric 明确两次声明还没亲自跑通实测，并区分原文/作者说法/自己的加法，引用时带归属。
+- 核心用法（三原则 + 四类部件）：原画锁定永不重绘，用 Nano Banana 3 只在原画上补画表情部件，台本只写 1 个情绪词，代码按情绪字典顺序切换部件；原文作者用 Claude Opus 5.5 写代码、Three.js 渲染，仿赛璐璐摄影台。三原则：原画是资产；模型只补部件（画错只重画一个）；节奏交给代码（可复现、可微调）。分工公式：模型管「画什么」，代码管「什么时候动、动多少」。4 类部件为眉/目/口/颊，Eric 估算眉 4×目 5×口 5×颊 3 = 300 种组合、只需画 17 个部件（估算为其加法）；隐藏层：肩和脖子情绪切换时只动一次、表演期屏息，头发弹簧跟随带延迟。情绪字典原文实例仅「害羞」一个，入场顺序目→颊→肩→口→首；6 情绪母版表、错峰 80–150 毫秒、覆盖 80% 镜头均为 Eric 加法。补画唯一约束「除目标部件外一切不许动」；台本格式为时刻加 1 个情绪名（如 0.0s 受惊）。
+- 什么时候用 / 常见坑：决策口诀——同一张脸出现 5 次以上拆层、只出现 1 次抽卡；大幅动作/复杂物理/真人写实仍需视频模型。成本账：一条视频抽卡便宜、做系列建库便宜（半天建库：定妆图加 17 部件加 6 行字典）。文内另引 @maobao_ai 开源 Skill「1 张商品图直出 3D 动态海报」（maobao-ai/banana3-3d-poster，140★，MIT，2026-12-11 更新，当日 GitHub API 实测），「100% 不畸变、0 抽卡」为其作者说法、Eric 未实测。
+
+**适用场景**：角色一致性是瓶颈、抽卡成本高的系列短剧/虚拟 IP 管线做实验。
+
+**怎么用它搞钱**：给固定 IP 建一次情绪部件库，后续每集只写台本情绪词批量出片，接系列代制时边际成本骤降。
+
+**来源**：[@EricBlock2100](https://x.com/EricBlock2100/status/2131635129575510116) · 项目：[maobao-ai/banana3-3d-poster](https://github.com/maobao-ai/banana3-3d-poster) · 2026-12-12
+
+### @lixf888：无对白短剧四平台分发 + 手动修穿帮——别信全自动挂机印钞
+
+**核心提炼**
+- 解决什么问题：「AI 全自动挂机印钞」是流水线号最容易被平台清退的打法，作者称 YouTube 正在批量停掉流水线 AI 号的分钱资格（原文未附来源）；反例是抖音「驴略略」38 条无对白 3D 毛驴倒霉短剧攒 22.6 万粉、单条最高 62.8 万赞（原帖数据）。
+- 核心用法：AI 出分镜后手动修穿帮、卡好前 3 秒笑点，人工判断只压在最值钱的两处；无对白省了翻译配音，一条片发国内外四个平台、吃四份分成（原文未点名四平台）。文末附 Skill 仓库 10291124jcjc-dotcom/ai-anime-series（538★，暂无明确 LICENSE，2026-10-28 更新，当日 GitHub API 实测）：固定原创角色、一句话出一集，角色设定图加宫格故事板加即梦 Seedance 一次生成，Claude Skill 形态。
+- 什么时候用 / 常见坑：作者自回补充本次 API 未返回、无法核验，不引用；仓库无明确 LICENSE，商用前先确认授权；无对白打法适合肢体喜剧/倒霉日常类，强剧情对白戏不适用。
+
+**适用场景**：无脸/无对白短剧矩阵的合规与多平台分发设计。
+
+**怎么用它搞钱**：一条无对白片四平台分发吃四份分成，人工只修穿帮和前 3 秒，产能与合规兼顾。
+
+**来源**：[@lixf888](https://x.com/lixf888/status/2131636490358907003) · 项目：[10291124jcjc-dotcom/ai-anime-series](https://github.com/10291124jcjc-dotcom/ai-anime-series) · 2026-12-12
+
+### @yang_xin19：ACE-Music-V1-Flash 本地配乐——8GB 显存跑写歌模型，省闭源会员费
+
+**核心提炼**
+- 解决什么问题：短视频 BGM、海外 UGC 背景音效、AI 短剧配乐每条都付云端写歌会员费；ACE Music 开源轻量版 ACE-Music-V1-Flash（ACE-Music/ACE-Music-V1-Flash，528★，Apache-2.0，2026-12-11 更新，当日 GitHub API 实测）可在本地生成整首歌。
+- 核心用法：8GB 显存可在本地运行（原帖说法），有普通独显即可做零边际成本的本地配乐流水线：本地批量生成配乐候选→人工挑一条贴合剧情→再进剪辑管线，避免每条片都付云端生成费。作者称 ACE Music 在 Artificial Analysis 写歌榜排第一、首音延迟和综合表现亮眼，但原文未给出具体延迟数值或榜单链接，属帖内转述。
+- 什么时候用 / 常见坑：作者称可免于担心商用版权和按月扣费——仓库 Apache-2.0 已实测，但生成内容的商用边界仍建议按仓库条款自行确认；榜单第一未附证据，别当已核实事实引用。
+
+**适用场景**：短剧/矩阵号配乐环节本地化降本、UGC 背景音批量生成。
+
+**怎么用它搞钱**：配乐环节边际成本归零后，矩阵号每条片省一笔云端生成费；也可打包「本地配乐管线」给同行代搭。
+
+**来源**：[@yang_xin19](https://x.com/yang_xin19/status/2131642707927826925) · 项目：[ACE-Music/ACE-Music-V1-Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) · 2026-12-12
+
 ## 相关分类
 
 - 总索引：[x-viral-video-skills](https://github.com/kkone1238899/x-viral-video-skills) —— 13 个分类导航
@@ -2517,6 +2647,9 @@
 发现好的流水线 / 生产管线 prompt / skill，欢迎提 Issue 或 PR（格式见 CONTRIBUTING.md）。
 
 ## 更新日志
+
+- 2026-12-12：午档搜集（优先队列第 10 天，第五轮）——X 新增 10 条管线实战帖提炼入库：@OwnYourCompute CodecOPSD 参考 token 剪枝（H3 Ref2VA 58 分钟→20 分 26 秒约 2.86 倍、轻量任务 1.83 倍为另一组）/ @agentbuff_dev Google AI Ultra 一条龙（小说→漫剧→Colab H3→ChatCut 五轨终剪，65 秒样片自述、不到 4 计算单元，dseditor/minimax-h3-colab 88★ 暂无 LICENSE + LJMStark/Colab-Tools 60★ MIT）/ @AIchanyi yovoice 本地音频工作室（leemysw/yovoice 2537★ Apache-2.0，配音/克隆/歌曲/分轨，权重非商用限制已注明）/ @lin86996587 静帧先行+时间戳动作表（整段 $0.039 自述、规格与媒体元数据不一致已注明）/ @onchainnotes_ weiyu-vibevideo-skills 口播转竖屏切片（505★，CC BY-NC-SA 非商用已注明）/ @zhngyunfng35866 X 改弹窗排雷四护栏（弹窗域硬锁定/配音分级容错/出图节流/双关验收）/ @TianciZhutc 引 @ModengSir 短剧亏损账+18 条全链路方法（回本率 1.3%、投流吃 60%–80%）/ @EricBlock2100 1 图拆 4 层情绪字典（源自 Hii Studio、作者未实测，maobao-ai/banana3-3d-poster 140★ MIT 附记）/ @lixf888 无对白四平台分发（驴略略 38 条 22.6 万粉，10291124jcjc-dotcom/ai-anime-series 538★ 无明确 LICENSE）/ @yang_xin19 ACE-Music-V1-Flash 本地配乐（528★ Apache-2.0、8GB 显存，榜单第一为帖内转述）；10 帖正文与时间戳均经 fxtwitter API 逐条直读核验（agentbuff_dev/EricBlock2100/zhngyunfng35866/ModengSir 四篇 Article 全文已读），浏览器报告偏差已按原文纠正（agentbuff「未完全跑通」与原文相反、OwnYourCompute 1.83x 为第二组任务非叠字矛盾、lin86996587 五美分实为 $0.039、zhngyunfng35866 无告警机制、lixf888 自回补充无法核验未采用、JonSunx4rf「可接第三方 API/本地模型」原文没有）；去重与剔除：@JonSunx4rf just4lee/jellyfish 为 3★ fork、库内已有 Forget-C/Jellyfish 不重复计，@abdullahformuli claude-shorts-skills 0★ 与库内 fahniazz/claude-shorts-skills 同名重合不重复计，@k6qnbd 10 个视频 Skills 与早档 @LilianaRam53375 同一清单不重复计，@tantanyuli short-video-factory、@dofo926 muse-video-prompt-skill、@kuibenge MoneyPrinterTurbo 均与库内已有项目条目重合不重复计，@zaihexx 37 外挂清单数字对不上账（3+8+29 拼合）且引流成分明显未收，@rayhonestfake DELULU 桥接无仓库无实现细节未收；18 组关键词×Latest，登录态正常、全程只读无互动、未遇真人验证，覆盖至约 14:51；未查完如实注明：同质 Skills 清单帖只保留代表条、两条 handle 无法核实的候选放弃，各关键词组主要翻首屏外 1–2 页，评论区与引用链中可能仍有漏网；指针未推进（21:00 档负责）；本轮第 10 天，非汇报日（第 9+10 天两日汇报待晚档形成）
+
 
 - 2026-12-12：早档搜集（优先队列第 10 天，第五轮）——X 新增 19 条管线实战帖提炼入库：@RachidSettas Codex 四 Skill 一人团队（Seedance 分镜→HyperFrames 动效→Video Use 剪辑→Remotion 批量）/ @TraceJie 2400 万播放拒付拆解（YPP 两档门槛、RPM 分档、可返工 6 步、单镜成本账本）/ @kenngohbuilds tiktok-reframe 后期 playbook / @Luke_Jazzlife 关键帧 QA 五类高风险时刻 / @locomeonn Narrator AI 影视解说 CLI / @AjdPe Claude Code Vox 讲解管线（9 条 8 天约 500 观看、9 个挑战）/ @CalixAVelarde Agentic 剪辑 9 课 / @06pratyushp 本地开源 AI Video Studio / @Mulight 反重力+Flow 光厂售卖（720p 坑纠正）/ @zhngyunfng35866 60 秒模型五段式混合管线 / @zaihexx n8n 海外矩阵流水线 / @langbenai MAGI-2 批量 0.3 元/秒 / @hx0000001 粘土科普流水线（Skill 需解锁、未实测）/ @zaihexx 不露脸起号四步 / @KOF97AI Cloudflare 字幕规则变更 / @studiohe289 无脸频道 4 岗位看板（引流帖、数字为示例）/ @fanju_ai ComfyUI H3 Ref2VA 两图转视频 / @LilianaRam53375 Claude 十 Skill 变现流 / @zhngyunfng35866 Seedance 本地自动静音 MV；GitHub 新增 0 个（文档关键词与补充关键词均无新项目）；23 个项目条目 star 刷新（gflow-cli 1182→2110、autoclip 18151→23847、video-shotcraft 23368→26538、stickman-video-director 8916→11283、gemini-api-cli 4358→5116、huobao-drama 18088→18370 等）+ short-video-factory 6153→6451；gflow-cli 条目增补 Nano Banana 3 零积分生图；19 帖正文与时间戳均经 fxtwitter API 逐条直读核验，浏览器报告多处偏差已按原文纠正（@TraceJie 与 @zaihexx 起号文摘要大面积编造已按原文重写、@RachidSettas 第 4 件为 Seedance Skill OS 非 ffmpeg、@Mulight 720p 说法写反已纠正、@studiohe289 薪资与渠道全错位已按原文、@fanju_ai 169 秒数字原文没有已删、@LilianaRam53375 skill 名按原文更正）；去重与剔除：@0xGky short-video-factory 与 @star_flow_ai/@0xKillCoin gflow-cli 已在库内有项目条目不重复计、@leijing66 清单帖仅记信号、@slsushanth 纯设计方案未实测未收、@HarjobandeepSv2 与 @yohirakun 边缘候选无可复用细节未收；17 组关键词全部查完，登录态正常、全程只读无互动、未遇真人验证；未查完如实注明：提问帖评论区未逐条穷尽，faceless 组一篇疑似 11-30 文章无法再次检索到未计入；指针未推进（21:00 档负责）；本轮第 10 天，非汇报日（第 9+10 天两日汇报待晚档形成）
 
