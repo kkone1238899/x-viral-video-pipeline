@@ -2758,6 +2758,123 @@
 
 **来源**：[@kanvis_chen](https://x.com/kanvis_chen/status/2131736669128716362) · 2026-12-12
 
+### PRINTFILM（yi1108/printfilm）
+
+**核心提炼**
+- 解决什么问题：AI 漫剧与 AI 营销短视频从文案到成片的分步工作台——创作设置 → 文案与分镜 → 参考图生图 → 图生视频 → 合成预览，每阶段可检查编辑再继续，不是一键黑盒。
+- 上手要点：新建默认 AI 视频、3D 动画画风、9:16 竖屏、约 60 秒，也可选静图成片；漫剧线支持项目/分集/剧本解析/分镜编辑/资产库，角色与场景可复用；带管理后台，适合自建给团队用。
+- 什么时候用 / 常见坑：想自托管一条「分步可控」的漫剧/带货短视频线时用；MIT 协议可商用改造；需自备模型 API，成片质量取决于所接模型。
+
+**适用场景**：漫剧工作室、电商短视频团队、想把生产管线自托管的人。
+
+**怎么用它搞钱**：自托管后接漫剧/带货视频代做单，分步检查点就是交付质检点；或二次开发成垂直行业（本地生活/服装）出片工具收费。
+
+**来源**：[yi1108/printfilm](https://github.com/yi1108/printfilm) · ⭐7064 · MIT · 更新于 2026-12-11
+
+### Drama Skills（zenstory-ai/drama-skills）
+
+**核心提炼**
+- 解决什么问题：面向编剧、漫剧工作室和编导的 AI 短剧创作技能包——十二个技能，从一个点子或一部原著做到分集剧本、分镜、图片/视频提示词和成片，装进 Claude Code / Codex 等 Agent 环境跑。
+- 上手要点：按技能分工推进（小说改剧本、视觉设定、分镜、生图/生视频提示词、剪辑成片），每步产物落盘可改；Python 3.9+，有 CI 与正式 Release，不是散装提示词合集。
+- 什么时候用 / 常见坑：已有 Agent 编程环境、想把短剧生产标准化成可复用流程时用；MIT 协议；作者另有 zenstory.ai 产品主页，技能包本身开源、生成模型费用自理。
+
+**适用场景**：短剧/漫剧工作室、用 Agent 做内容生产的个人与小团队。
+
+**怎么用它搞钱**：用十二技能流水线接小说改漫剧代做，按集报价；流程固化后产能可复制到多账号矩阵。
+
+**来源**：[zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) · ⭐6221 · MIT · 更新于 2026-12-24
+
+### LocalMiniDrama 本地短剧助手（xuanyustudio/LocalMiniDrama）
+
+**核心提炼**
+- 解决什么问题：本地 AI 短剧 & 漫剧生成工具——从故事到成片一站式，SQLite + 本地文件、素材不上云，数据不出本机；支持 AI 真人剧与 AI 漫剧、Seedance 2 接入。
+- 上手要点：Windows 下载即用（Vue3 + Node.js + Electron），Release 版 v1.2.10；本地优先架构适合素材敏感、怕平台封号丢项目的团队；有画布工作流文档可按图搭流程。
+- 什么时候用 / 常见坑：客户素材不能上云、或想离线管理多部剧资产时用；MIT 协议；目前以 Windows 为主，模型 API 仍需自备配置。
+
+**适用场景**：短剧工作室、接客户 IP 改编的团队、重视素材私密性的创作者。
+
+**怎么用它搞钱**：本地化交付是接 IP 改编/企业宣传剧的卖点——素材不出客户机器，报价可高于纯云端代做。
+
+**来源**：[xuanyustudio/LocalMiniDrama](https://github.com/xuanyustudio/LocalMiniDrama) · ⭐2729 · MIT · 更新于 2026-12-24
+
+### Claude Remotion Skill（haidrrrry/claude-remotion-skill）
+
+**核心提炼**
+- 解决什么问题：把 Claude Code / Claude Desktop 变成动效剪辑师的 Agent Skill——用 Remotion 代码渲染做专业 motion graphics：弹簧动效、交错编排、调色、胶片颗粒、Ken Burns、逐词字幕、声音设计，一句提示词出片。
+- 上手要点：核心不是模板而是硬规则 + 强制闭环——渲染 → 抽帧检查 → 修正 → 重渲染，让 Agent 自检而不是盲交；专治 AI 做视频只有平淡淡入淡出、线性运动的问题。
+- 什么时候用 / 常见坑：做产品宣传片、知识讲解动画、片头转场等代码驱动视频时用；MIT 协议；需要本地 Node/Remotion 渲染环境，生成式画面仍需另接模型。
+
+**适用场景**：做 MG 动画、产品视频、讲解视频的个人与工作室。
+
+**怎么用它搞钱**：代码动效可批量换文案换品牌色，一套模板服务多客户；接 SaaS 产品宣传片、课程片头等按条收费的单。
+
+**来源**：[haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) · ⭐1977 · MIT · 更新于 2026-12-24
+
+### MoneyPrinterAICreate（q1uki/MoneyPrinterAICreate）
+
+**核心提炼**
+- 解决什么问题：MoneyPrinterTurbo 的动态画面改造版——AI 先生成分镜大纲，再用通义万相 wan2.1 文生视频/图生视频逐镜生成动态素材，解决原版「念 PPT 式」静态拼贴的廉价感。
+- 上手要点：先按 MoneyPrinterTurbo 部署，再整体替换为本仓并改 start.bat；填大模型与 wan2.1 API Key（魔搭社区申请，README 称目前免费）；填视频主题与可选风格即可出片，视频来源也可切本地文件。
+- 什么时候用 / 常见坑：已在用 MoneyPrinterTurbo 做无脸号、想把画面升级成真动态时用；暂无 LICENSE，商用前先确认授权；依赖万相 API 额度与政策。
+
+**适用场景**：无脸短视频矩阵、故事/科普号批量生产。
+
+**怎么用它搞钱**：动态画面版无脸号完播与观感更好，同一选题矩阵多号分发；或把升级后的管线打包代搭收费。
+
+**来源**：[q1uki/MoneyPrinterAICreate](https://github.com/q1uki/MoneyPrinterAICreate) · ⭐345 · 暂无 LICENSE · 更新于 2026-12-06
+
+### YoLuster Shorts 釉光影（rolfie-han/YoLuster-shorts）
+
+**核心提炼**
+- 解决什么问题：独立开发者长期打磨的 AI 短剧创作工作台——从一句想法推进到角色、场景、道具、分镜脚本、连续图片、视频结果和历史资产沉淀，专治各环节断开、资产不能复用。
+- 上手要点：设计目标是角色能延续、场景能复用、分镜能继续推进、生成结果沉淀下来接着用；提供 Docker 本地演示包可先跑通再决定是否深入。
+- 什么时候用 / 常见坑：做连续剧式短剧、资产复用率决定成本时用；项目仍在持续开发中，LICENSE 未明确（NOASSERTION），商用前先与作者确认。
+
+**适用场景**：连载型 AI 短剧创作者、小型工作室。
+
+**怎么用它搞钱**：资产沉淀型工作台让第二季/同 IP 续作边际成本大降，适合接连载剧长单。
+
+**来源**：[rolfie-han/YoLuster-shorts](https://github.com/rolfie-han/YoLuster-shorts) · ⭐290 · LICENSE 未明确 · 更新于 2026-07-27
+
+### 侠客漫 AI 短剧工具（XiakeMan777/xiakeman-ai-short-drama）
+
+**核心提炼**
+- 解决什么问题：AI 漫剧 / AI 仿真人短剧 / Seedance 2.0 专用创作工具——剧本创作、剧本分析、小说改编、AI 分镜、图片资产和 Seedance 2.0 提示词、火山方舟视频生成工作流一条线。
+- 上手要点：围绕 Seedance 2.0 + 火山方舟的国内模型栈设计，提示词生成与生成调用在同一工具内完成，省去跨工具搬运；小说改编入口适合网文 IP 快速试播。
+- 什么时候用 / 常见坑：主力模型是 Seedance/火山方舟、做国内平台漫剧时用；LICENSE 未明确（NOASSERTION），商用前先确认；模型费用走火山方舟账单。
+
+**适用场景**：国内漫剧/仿真人短剧团队、网文改编试播。
+
+**怎么用它搞钱**：小说改编试播片快速验证 IP，再向版权方/平台谈整季制作单。
+
+**来源**：[XiakeMan777/xiakeman-ai-short-drama](https://github.com/XiakeMan777/xiakeman-ai-short-drama) · ⭐251 · LICENSE 未明确 · 更新于 2026-08-26
+
+### Dramake（xixihhhh/ai-short-drama-skill）
+
+**核心提炼**
+- 解决什么问题：导演级、模型中立的文字转 AI 短剧 Skill 包——从梗概、小说、剧本或已有素材出发，串起剧本、分镜、Wan 3/Seedance/MiniMax H3 生成、配音、剪辑与质检，适配抖音、红果短剧和横竖屏。
+- 上手要点：带显式关卡——故事、身份一致性、物理、音频、预算、交付六道门，生成前先过门再花钱；模块化 skills 可单拆使用，适配 Codex / Claude Code / OpenClaw / WorkBuddy，有 CI 与 v1.0 Release。
+- 什么时候用 / 常见坑：想把短剧生产做成「有预算门、有质检门」的工程流程时用；MIT 协议；关卡多意味着前期配置成本，适合量产而非单条试玩。
+
+**适用场景**：短剧工作室、用 Agent 批量生产横竖屏短剧的团队。
+
+**怎么用它搞钱**：预算门 + 质检门让每集成本可报价、可控损，接代做单时敢报固定价。
+
+**来源**：[xixihhhh/ai-short-drama-skill](https://github.com/xixihhhh/ai-short-drama-skill) · ⭐159 · MIT · 更新于 2026-12-07
+
+### 真人历史短剧 H3 整集生产线（pixelaigc/ai-short-drama-pipeline）
+
+**核心提炼**
+- 解决什么问题：把真人历史/宫廷权谋短剧从剧本台词做成可发布整集的端到端流水线——角色设定卡 → 15 秒分段 → H3 七段式提示词 → 分段生成 → 双轨质检 → 补帧 → 字幕 → 封面封装 → 发布终检，是多集实战踩坑固化成的生产流程，不是提示词合集。
+- 上手要点：家用电脑 + MiniMax H3（pi-H3 1.5v，2/4 步）实测：单段 2 分 30 秒产出 15 秒 540P 并超分 1080P，整集 10 分钟产出 60 秒正片（4 段并行）；瓶颈从算力回到剧本与质检，六阶段 + 双轨质检专治串台等问题；适用于 WorkBuddy / Claude Code 等支持 SKILL.md 的 Agent 环境。
+- 什么时候用 / 常见坑：本地 H3 跑真人叙事短剧、要整集交付时用；MIT 协议；性能数字为作者家用机实测，换硬件需自测；远端生成环境搭建另见作者 comfy-remote-console-skill。
+
+**适用场景**：本地部署 H3 的短剧生产者、历史/权谋题材团队。
+
+**怎么用它搞钱**：一台家用机理论日产一部短剧的产能账成立时，整集代做成本主要剩人力质检，可按集接单。
+
+**来源**：[pixelaigc/ai-short-drama-pipeline](https://github.com/pixelaigc/ai-short-drama-pipeline) · ⭐34 · MIT · 更新于 2026-12-15
+
 ## 相关分类
 
 - 总索引：[x-viral-video-skills](https://github.com/kkone1238899/x-viral-video-skills) —— 13 个分类导航
@@ -2779,6 +2896,8 @@
 发现好的流水线 / 生产管线 prompt / skill，欢迎提 Issue 或 PR（格式见 CONTRIBUTING.md）。
 
 ## 更新日志
+
+- 2026-12-25：早档搜集（优先队列第 10 天，第六轮）——X 0 条：打开 X 搜索即跳转 account/access 真人/扫码验证页（与 12-22 晚档起连续第 8 档同一拦截），按规则立即停止、未绕过、全程只读无互动，12-12 之后管线类新帖窗口仍未覆盖，待 kk 扫码解除后后续档位补搜；GitHub 新增 9 个项目（yi1108/printfilm 7064★ MIT / zenstory-ai/drama-skills 6221★ MIT / xuanyustudio/LocalMiniDrama 2729★ MIT / haidrrrry/claude-remotion-skill 1977★ MIT / q1uki/MoneyPrinterAICreate 345★ 暂无 LICENSE / rolfie-han/YoLuster-shorts 290★ LICENSE 未明确 / XiakeMan777/xiakeman-ai-short-drama 251★ LICENSE 未明确 / xixihhhh/ai-short-drama-skill 159★ MIT / pixelaigc/ai-short-drama-pipeline 34★ MIT；9 仓 star/license/更新时间均经 GitHub API 实测，README 逐个读过）；去重/排除：文档关键词与补充 8 组前排已入库，MoneyPrinterTurbo 库内已有不重复计，ddean2009/MoneyPrinterPlus（2025-03 后未更新）、jacky-xbb/faceless-video-generator（2025-02）、komojini 节点包（2024-05）按一年内更新线排除，ZeroLu/awesome-seedance 属提示词合集类目漂移；指针未推进（21:00 档负责）；本轮第 10 天，非汇报时点（第六轮第 9+10 天两日汇报待第 10 天晚档形成）
 
 - 2026-12-12：晚档搜集（优先队列第 10 天，第五轮）——X 新增 9 条管线实战帖提炼入库：@stevefoaur 自媒体手册流水线章节（三层资产/五层智能体编排/单位经济账，费率第三方聚合已注明）/ @nxtxan Seedance 2.5 指南 1.5 万字拆解（草稿七步/六条流程/28 修法/14 项检查）/ @anye3141 金尘马本地口播剪辑 Skill（jinchenma94/jinchenma-ai-video-editing 120★ MIT+分发插件 20★ MIT，逐字稿即时间轴+定量 QA）/ @lucky46017 Muse 运营视频号 4 小时实测 6 卡点（定妆照锁人/接口推草稿箱/单条 30–60 分钟）/ @mnscz133680 YouTube 三 Skill 闭环（AgriciDaniel/claude-youtube 984★ MIT，youtube-skill 4★/youtube-publisher 8★ 星低已注明，MoneyPrinterTurbo 库内已有不重复计）/ @Qitiankeaiduola AI 定制礼品管线（婚礼 MV 30 秒 1200 元锚点转述、样片菜单+四步半自动+双版交付）/ @TammyBuilds 海外 B2B AI UGC 流水线（Meta 找客+双锁出片+一页站+GIF 冷邮件，首封婉拒回信、未成交已注明）/ @XunDavid80270 Seedance 草稿 6 步接广告单（9.4 vs 57 美元摊算、报价 300–900 元作者口径、生成未实测已注明）/ @kanvis_chen 一条原片到多平台草稿（派活四级+只进草稿箱验收）；9 帖正文与时间戳均经 fxtwitter API 逐条直读核验（stevefoaur/nxtxan/mnscz133680/TammyBuilds/XunDavid80270 五篇 Article 全文已读），浏览器报告偏差已按原文纠正（XunDavid80270 成本为积分口径 2880→480、报价 300–900 元非 $300-800，TammyBuilds 首封为婉拒回信非成交，kanvis_chen 正文 API 全文已读非截断，PixelAigc 串为 5 回复非 9 条）；去重与剔除：@lianshangbiji weiyu-vibevideo-skills 与午档 @onchainnotes_ 同仓库不重复计，@oudianxi 10 Skills 清单多项已在库内（HyperFrames/video-use/Remotion/ffmpeg-skill 等）清单型不收，@PixelAigc 60 秒短剧 6 阶段串内细节 API 无法核验且 pi-H3 仓库已在库内未收；多组关键词×Latest，登录态正常、全程只读无互动、未遇真人验证，覆盖至约 21:09；未查完如实注明：英文组多只翻首屏+1–2 页，@LiEvancool 等候选未逐条深读，评论区与引用链中可能仍有漏网；指针推进→人物构建（优先队列第五轮第 11 天）；本轮第 10 天，已形成第 9+10 天两日汇报（第 9 天标题/5秒钩子 23 条 X + 1 个 GitHub + 第 10 天流水线/生产管线 38 条 X + 0 个 GitHub）
 
